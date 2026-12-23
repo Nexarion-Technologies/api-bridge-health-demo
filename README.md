@@ -16,6 +16,22 @@ source provenance, response hashing, and tests.
 | POST | `/v1/context/summary` | Bearer token | Bounded synthetic upstream read |
 | GET | `/metrics` | No | Prometheus-format service metrics |
 
+## See it running
+
+Real run of the Docker Compose stack on a workstation with a throwaway bearer token. The upstream is the synthetic mock service in this repository.
+
+![docker compose up](docs/images/screenshots/health-ready-version.png)
+*docker compose up: the bridge and its synthetic mock upstream are healthy; liveness, version and token-protected readiness responses.*
+
+![The bounded, read-only context endpoint returns synthetic records with source IDs, revisions, content hashes and a trace ID; a missing token returns 401 and an out-of-range limit returns 422](docs/images/screenshots/bounded-context-summary.png)
+*The bounded, read-only context endpoint returns synthetic records with source IDs, revisions, content hashes and a trace ID; a missing token returns 401 and an out-of-range limit returns 422.*
+
+![Interactive OpenAPI page served by the running bridge](docs/images/screenshots/openapi-docs.png)
+*Interactive OpenAPI page served by the running bridge.*
+
+![Prometheus-format request and upstream counters from the same run](docs/images/screenshots/prometheus-metrics.png)
+*Prometheus-format request and upstream counters from the same run.*
+
 ## Quick start with Docker
 
 ```bash
